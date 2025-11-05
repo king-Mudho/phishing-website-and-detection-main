@@ -1,0 +1,1208 @@
+{% extends "base.html" %} {%block title%} Phising | Dashboard {%endblock%}
+{%block body%}
+
+<body class="show">
+  <!-- Begin page -->
+  <div class="wrapper">
+    <!-- ========== Topbar Start ========== -->
+    {% include 'utils/top-navbar.html' %}
+    <!-- ========== Topbar End ========== -->
+
+    <!-- ========== Left Sidebar Start ========== -->
+    {% include 'utils/left-sidebar.html' %}
+    <!-- ========== Left Sidebar End ========== -->
+    <!-- Begin page -->
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div
+              class="page-title-box justify-content-between d-flex align-items-md-center flex-md-row flex-column">
+              <h4 class="page-title">Inbox</h4>
+              <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item">
+                  <a href="javascript:void(0);">Phishing</a>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="javascript:void(0);">Email</a>
+                </li>
+                <li class="breadcrumb-item active">Inbox</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="container-fluid">
+          <div class="row">
+            <!-- Left sidebar with tabs -->
+            <div class="col-md-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-grid">
+                    <button
+                      type="button"
+                      class="btn btn-danger"
+                      data-bs-toggle="modal"
+                      data-bs-target="#compose-modal">
+                      Compose
+                    </button>
+
+                    <div
+                      class="email-menu-list mt-3 nav flex-column nav-pills"
+                      id="v-pills-tab"
+                      role="tablist"
+                      aria-orientation="vertical">
+                      <button
+                        class="nav-link active"
+                        id="v-pills-inbox-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-inbox"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-inbox"
+                        aria-selected="true">
+                        <i class="ri-inbox-line me-2"></i>Inbox<span
+                          class="badge badge-danger-lighten float-end ms-2"
+                          >7</span
+                        >
+                      </button>
+                      <button
+                        class="nav-link"
+                        id="v-pills-starred-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-starred"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-starred"
+                        aria-selected="false">
+                        <i class="ri-star-line me-2"></i>Starred
+                      </button>
+
+                      <button
+                        class="nav-link"
+                        id="v-pills-snoozed-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-snoozed"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-snoozed"
+                        aria-selected="false">
+                        <i class="ri-time-line me-2"></i>Snoozed
+                      </button>
+
+                      <button
+                        class="nav-link"
+                        id="v-pills-send-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-send"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-send"
+                        aria-selected="false">
+                        <i class="ri-mail-send-line me-2"></i>Sent
+                      </button>
+
+                      <button
+                        class="nav-link"
+                        id="v-pills-draft-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-draft"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-draft"
+                        aria-selected="false">
+                        <i class="ri-draft-line me-2"></i>Drafts
+                      </button>
+
+                      <button
+                        class="nav-link"
+                        id="v-pills-important-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-important"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-important"
+                        aria-selected="false">
+                        <i class="ri-error-warning-line me-2"></i>Important
+                      </button>
+
+                      <button
+                        class="nav-link"
+                        id="v-pills-spam-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-spam"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-spam"
+                        aria-selected="false">
+                        <i class="ri-spam-line me-2"></i>Spam
+                      </button>
+
+                      <button
+                        class="nav-link"
+                        id="v-pills-trash-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#v-pills-trash"
+                        type="button"
+                        role="tab"
+                        aria-controls="v-pills-trash"
+                        aria-selected="false">
+                        <i class="ri-delete-bin-6-line me-2"></i>Trash
+                      </button>
+                    </div>
+
+                    <div class="mt-4">
+                      <h6 class="text-uppercase">Labels</h6>
+                      <div class="email-menu-list labels-list mt-2">
+                        <a href="javascript: void(0);"
+                          ><i
+                            class="ri-checkbox-blank-circle-fill fs-13 text-info me-2"></i
+                          >Updates</a
+                        >
+                        <a href="javascript: void(0);"
+                          ><i
+                            class="ri-checkbox-blank-circle-fill fs-13 text-warning me-2"></i
+                          >Friends</a
+                        >
+                        <a href="javascript: void(0);"
+                          ><i
+                            class="ri-checkbox-blank-circle-fill fs-13 text-success me-2"></i
+                          >Family</a
+                        >
+                        <a href="javascript: void(0);"
+                          ><i
+                            class="ri-checkbox-blank-circle-fill fs-13 text-primary me-2"></i
+                          >Social</a
+                        >
+                        <a href="javascript: void(0);"
+                          ><i
+                            class="ri-checkbox-blank-circle-fill fs-13 text-danger me-2"></i
+                          >Important</a
+                        >
+                        <a href="javascript: void(0);"
+                          ><i
+                            class="ri-checkbox-blank-circle-fill fs-13 text-secondary me-2"></i
+                          >Promotions</a
+                        >
+                      </div>
+                    </div>
+
+                    <div class="mt-5">
+                      <h4>
+                        <span
+                          class="badge rounded-pill p-1 px-2 badge-secondary-lighten"
+                          >FREE</span
+                        >
+                      </h4>
+                      <h6 class="text-uppercase mt-3">Storage</h6>
+                      <div class="progress my-2 progress-sm">
+                        <div
+                          class="progress-bar progress-lg bg-success"
+                          role="progressbar"
+                          style="width: 46%"
+                          aria-valuenow="46"
+                          aria-valuemin="0"
+                          aria-valuemax="100"></div>
+                      </div>
+                      <p class="text-muted fs-13 mb-0">
+                        7.02 GB (46%) of 15 GB used
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab content area -->
+            <div class="col-md-9">
+              <div class="card">
+                <div class="card-body">
+                  <div class="tab-content" id="v-pills-tabContent">
+                    <div
+                      class="tab-pane fade show active"
+                      id="v-pills-inbox"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-inbox-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in received_messeges %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.sender.first_name}}
+                                  ({{email.sender.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.sender}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+
+                    <div
+                      class="tab-pane fade"
+                      id="v-pills-starred"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-starred-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in starred_messeges %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.sender.first_name}}
+                                  ({{email.sender.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.sender}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+
+                    {% comment %} snoozed {% endcomment %}
+                    <div
+                      class="tab-pane fade"
+                      id="v-pills-snoozed"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-snoozed-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in snoozed_messeges %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.sender.first_name}}
+                                  ({{email.sender.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.sender}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+
+                    {% comment %} sent {% endcomment %}
+                    <div
+                      class="tab-pane fade"
+                      id="v-pills-send"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-send-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in sent_messages %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.receiver.first_name}}
+                                  ({{email.receiver.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.message}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+
+                    {% comment %} drafts {% endcomment %}
+                    <div
+                      class="tab-pane fade"
+                      id="v-pills-draft"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-draft-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in draft_messages %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.receiver.first_name}}
+                                  ({{email.receiver.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.message}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+
+                    {% comment %} spam {% endcomment %}
+                    <div
+                      class="tab-pane fade"
+                      id="v-pills-spam"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-spam-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in spam_messages %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.receiver.first_name}}
+                                  ({{email.receiver.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.message}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+
+                    {% comment %} deleted {% endcomment %}
+                    <div
+                      class="tab-pane fade"
+                      id="v-pills-trash"
+                      role="tabpanel"
+                      aria-labelledby="v-pills-trash-tab">
+                      <div class="col-12">
+                        <div class="mt-3">
+                          <ul class="email-list">
+                            {% for email in deleted_messages %}
+                            <li
+                              {%
+                              if
+                              not
+                              email.is_read
+                              %}
+                              class="unread"
+                              {%
+                              endif
+                              %}>
+                              <div class="email-sender-info">
+                                <div class="checkbox-wrapper-mail">
+                                  <div class="form-check">
+                                    <input
+                                      type="checkbox"
+                                      class="form-check-input"
+                                      id="mail1" />
+                                    <label
+                                      class="form-check-label"
+                                      for="mail1"></label>
+                                  </div>
+                                </div>
+                                <span
+                                  {%
+                                  if
+                                  email.is_stared
+                                  %}
+                                  class="star-toggle ri-star-line text-warning"
+                                  {%
+                                  else
+                                  %}
+                                  class="star-toggle ri-star-line"
+                                  {%
+                                  endif
+                                  %}>
+                                </span>
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-title"
+                                  >{{email.receiver.first_name}}
+                                  ({{email.receiver.last_name}} )</a
+                                >
+                              </div>
+                              <div class="email-content">
+                                <a
+                                  href="javascript: void(0);"
+                                  class="email-subject"
+                                  >{{email.messege}} &nbsp;&ndash;&nbsp;
+                                  <span>@ {{email.message}}.</span>
+                                </a>
+                                <div class="email-date">
+                                  {{email.time_field}}
+                                </div>
+                              </div>
+                              <div class="email-action-icons">
+                                <ul class="list-inline">
+                                  <li class="list-inline-item">
+                                    <a href="/email/archive/{{email.id}}"
+                                      ><i
+                                        class="ri-archive-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/delete/{{email.id}}"
+                                      ><i
+                                        class="ri-delete-bin-6-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/read/{{email.id}}"
+                                      ><i
+                                        class="ri-mail-open-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                  <li class="list-inline-item">
+                                    <a href="/email/snooze/{{email.id}}"
+                                      ><i
+                                        class="ri-time-line email-action-icons-item"></i
+                                    ></a>
+                                  </li>
+                                </ul>
+                              </div>
+                            </li>
+                            {%endfor%}
+                          </ul>
+                        </div>
+                        <!-- end .mt-4 -->
+
+                        <div class="row">
+                          <div class="col-7 mt-1">Showing 1 - 20</div>
+                          <!-- end col-->
+                          <div class="col-5">
+                            <div class="btn-group float-end">
+                              <button
+                                type="button"
+                                class="btn btn-light btn-sm">
+                                <i class="ri-arrow-left-s-line"></i>
+                              </button>
+                              <button type="button" class="btn btn-info btn-sm">
+                                <i class="ri-arrow-right-s-line"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!-- end col-->
+                        </div>
+                        <!-- end row-->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compose Modal -->
+      <div
+        id="compose-modal"
+        class="modal fade"
+        tabindex="-1"
+        role="dialog"
+        aria-labelledby="compose-header-modalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form method="post">
+              {% csrf_token %}
+              <div class="modal-header modal-colored-header bg-primary">
+                <h4 class="modal-title" id="compose-header-modalLabel">
+                  New Message
+                </h4>
+                <button
+                  type="button"
+                  class="btn-close btn-close-white"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"></button>
+              </div>
+              <div class="p-1">
+                <div class="modal-body px-3 pt-3 pb-0">
+                  <div class="mb-2">
+                    <label for="msgto" class="form-label">To</label>
+                    <label for="msgto">Select User Email:</label>
+                    <select id="msgto" name="to" class="form-control">
+                      {% for user in users %}
+                      <option value="{{ user.email }}">{{ user.email }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label for="mailsubject" class="form-label">Subject</label>
+                    <input
+                      type="text"
+                      required
+                      name="subject"
+                      id="mailsubject"
+                      class="form-control"
+                      placeholder="Your subject" />
+                  </div>
+                  <div class="write-mdg-box mb-3">
+                    <label class="form-label">Message</label>
+                    <div id="snow-editor" style="height: 200px">
+                      <textarea
+                        name="message"
+                        id="message-textarea"
+                        required
+                        style="
+                          width: 100%;
+                          height: calc(100% - 60px);
+                        "></textarea>
+                    </div>
+                    <!-- end Snow-editor-->
+                  </div>
+                </div>
+                <div class="px-3 pb-3">
+                  <button
+                    type="submit"
+                    id="send-button"
+                    name="send-button"
+                    class="btn btn-primary"
+                    data-bs-dismiss="modal">
+                    <i class="ri-send-plane-2-line me-1"></i> Send Message
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+      </div>
+      <!-- /.modal -->
+
+      <!-- Footer Start -->
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6">
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              © Phishing - websie.com
+            </div>
+            <div class="col-md-6">
+              <div class="text-md-end footer-links d-none d-md-block">
+                <a href="javascript: void(0);">About</a>
+                <a href="javascript: void(0);">Support</a>
+                <a href="javascript: void(0);">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- end Footer -->
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End Page content -->
+    <!-- ============================================================== -->
+  </div>
+  <!-- END wrapper -->
+  <!-- Theme Settings -->
+  <!-- ========== Theme Settings Start ========== -->
+  {% include 'utils/theme-settings.html' %}
+  <!-- ========== Theme SettingsEnd ========== -->
+  <!-- Vendor js -->
+  <script src="/static/assets/js/vendor.min.js"></script>
+
+  <!-- App js -->
+  <script src="/static/assets/js/app.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      $("#message-textarea").on("keydown", function() {
+        const message = $(this).val(); // Get the textarea content
+        if (event.keyCode === 13 || event.keyCode === 32) {
+        // Send data to Django backend using AJAX (assuming you have a URL to handle the message)
+        $.ajax({
+          url: "/check-mail/", // Replace with your actual URL
+          type: "POST",
+          data: { message: message }, // Send the message data
+          success: function(response) {
+            // Handle successful response from Django (optional)
+            console.log("Message sent successfully:", response);
+            if (response == 1) {
+              alert("Message has been classified as spam ")
+            }
+          },
+          error: function(error) {
+            console.error("Error sending message:", error);
+          }
+        });
+      }
+
+      });
+    });
+
+  </script>
+</body>
+{%endblock%}

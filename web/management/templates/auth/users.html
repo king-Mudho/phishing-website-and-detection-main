@@ -1,0 +1,401 @@
+{% extends "base.html" %} {%block title%} Phising | Dashboard
+{%endblock%} {%block body%}
+
+
+  <body class="show">
+    <!-- Begin page -->
+    <div class="wrapper">
+      <!-- ========== Topbar Start ========== -->
+      {% include 'utils/top-navbar.html' %}
+      <!-- ========== Topbar End ========== -->
+
+      <!-- ========== Left Sidebar Start ========== -->
+      {% include 'utils/left-sidebar.html' %}
+      <!-- ========== Left Sidebar End ========== -->
+
+            <div class="content-page">
+                <div class="content">
+                    
+                    <!-- Start Content-->
+                    <div class="container-fluid">
+
+                        <!-- start page title -->
+                        {% include 'utils/page-title.html' with page="Account" subpage="My Profile" %}
+                        <!-- end page title -->
+
+                        <div class="row">
+                            <div class="col-12">
+
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="tab-content">
+                                            <div class="tab-pane show active" id="aboutme">
+    
+                                                <h5 class="text-uppercase mb-3"><i class="ri-briefcase-line me-1"></i> Users</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm table-centered table-hover table-borderless mb-0">
+                                                        <thead class="border-top border-bottom bg-light-subtle border-light">
+                                                            <tr>
+                                                                <th span="4"><button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">Add User</button></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>Full Name</th>
+                                                                <th>Username</th>
+                                                                <th>Email</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {% for user in users %}
+                                                            <tr>
+                                                                <td>{{ forloop.counter }}</td>
+                                                                <td><img src="{{ user.profile.avatar.url }}" alt="" class="me-2 rounded-circle" height="24"> {{ user.get_full_name }}</td>
+                                                                <td>{{ user.username }}</td>
+                                                                <td>{{ user.email }}</td>
+                                                            </tr>
+                                                            {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                                <!-- Add User Modal -->
+                                                <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <form method="post" action="/users/">
+                                                                {% csrf_token %}
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="addUserModalLabel">Add User</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    {% for field in form %}
+                                                                        <div class="mb-3">
+                                                                            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                                                            {% if field.field.widget.input_type != 'checkbox' %}
+                                                                                {{ field }}
+                                                                            {% else %}
+                                                                                <div class="form-check">
+                                                                                    {{ field }}
+                                                                                    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.choice_label }}</label>
+                                                                                </div>
+                                                                            {% endif %}
+                                                                            {% if field.help_text %}
+                                                                                <small class="form-text text-muted">{{ field.help_text }}</small>
+                                                                            {% endif %}
+                                                                        </div>
+                                                                    {% endfor %}
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                                    <button type="submit" class="btn btn-primary">Add User</button>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div> <!-- end tab-pane -->
+                                            <!-- end about me section content -->
+    
+                                            <div class="tab-pane" id="timeline">
+    
+                                                <!-- comment box -->
+                                                <div class="border rounded mt-2 mb-3">
+                                                    <form action="#" class="comment-area-box">
+                                                        <textarea rows="3" class="form-control border-0 resize-none" placeholder="Write something...."></textarea>
+                                                        <div class="p-2 bg-light d-flex justify-content-between align-items-center">
+                                                            <div>
+                                                                <a href="#" class="btn btn-sm px-2 fs-16 btn-light"><i class="ri-contacts-book-2-line"></i></a>
+                                                                <a href="#" class="btn btn-sm px-2 fs-16 btn-light"><i class="ri-map-pin-line"></i></a>
+                                                                <a href="#" class="btn btn-sm px-2 fs-16 btn-light"><i class="ri-camera-3-line"></i></a>
+                                                                <a href="#" class="btn btn-sm px-2 fs-16 btn-light"><i class="ri-emoji-sticker-line"></i></a>
+                                                            </div>
+                                                            <button type="submit" class="btn btn-sm btn-dark">Post</button>
+                                                        </div>
+                                                    </form>
+                                                </div> <!-- end .border-->
+                                                <!-- end comment box -->
+    
+                                                <!-- Story Box-->
+                                                <div class="border border-light rounded p-2 mb-3">
+                                                    <div class="d-flex">
+                                                        <img class="me-2 rounded-circle" src="/static/assets/images/users/avatar-4.jpg"
+                                                            alt="Generic placeholder image" height="32">
+                                                        <div>
+                                                            <h5 class="m-0">Thelma Fridley</h5>
+                                                            <p class="text-muted"><small>about 1 hour ago</small></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="fs-16 text-center fst-italic text-dark">
+                                                        <i class="ri-double-quotes-l fs-20"></i> Cras sit amet nibh libero, in
+                                                        gravida nulla. Nulla vel metus scelerisque ante sollicitudin. Cras
+                                                        purus odio, vestibulum in vulputate at, tempus viverra turpis. Duis
+                                                        sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper
+                                                        porta. Mauris massa.
+                                                    </div>
+    
+                                                    <div class="mx-n2 p-2 mt-3 bg-light">
+                                                        <div class="d-flex">
+                                                            <img class="me-2 rounded-circle" src="/static/assets/images/users/avatar-3.jpg"
+                                                                alt="Generic placeholder image" height="32">
+                                                            <div>
+                                                                <h5 class="mt-0">Jeremy Tomlinson <small class="text-muted">about 2 minuts ago</small></h5>
+                                                                Nice work, makes me think of The Money Pit.
+    
+                                                                <br/>
+                                                                <a href="javascript: void(0);" class="text-muted fs-13 d-inline-block mt-2"><i
+                                                                    class="ri-reply-line"></i> Reply</a>
+    
+                                                                <div class="d-flex mt-3">
+                                                                    <a class="pe-2" href="#">
+                                                                        <img src="/static/assets/images/users/avatar-4.jpg" class="rounded-circle"
+                                                                            alt="Generic placeholder image" height="32">
+                                                                    </a>
+                                                                    <div>
+                                                                        <h5 class="mt-0">Thelma Fridley <small class="text-muted">5 hours ago</small></h5>
+                                                                        i'm in the middle of a timelapse animation myself! (Very different though.) Awesome stuff.
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+    
+                                                        <div class="d-flex mt-2">
+                                                            <a class="pe-2" href="#">
+                                                                <img src="/static/assets/images/users/avatar-1.jpg" class="rounded-circle"
+                                                                    alt="Generic placeholder image" height="32">
+                                                            </a>
+                                                            <div class="w-100">
+                                                                <input type="text" id="simpleinput" class="form-control border-0 form-control-sm" placeholder="Add comment">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+    
+                                                    <div class="mt-2">
+                                                        <a href="javascript: void(0);" class="btn btn-sm btn-link text-danger"><i
+                                                                class="ri-heart-line"></i> Like (28)</a>
+                                                        <a href="javascript: void(0);" class="btn btn-sm btn-link text-muted"><i
+                                                                class="ri-share-line"></i> Share</a>
+                                                    </div>
+                                                </div>
+    
+                                                <!-- Story Box-->
+                                                <div class="border border-light rounded p-2 mb-3">
+                                                    <div class="d-flex">
+                                                        <img class="me-2 rounded-circle" src="/static/assets/images/users/avatar-3.jpg"
+                                                            alt="Generic placeholder image" height="32">
+                                                        <div>
+                                                            <h5 class="m-0">Jeremy Tomlinson</h5>
+                                                            <p class="text-muted"><small>3 hours ago</small></p>
+                                                        </div>
+                                                    </div>
+                                                    <p>Story based around the idea of time lapse, animation to post soon!</p>
+    
+                                                    <img src="/static/assets/images/small/small-1.jpg" alt="post-img" class="rounded me-1"
+                                                        height="60" />
+                                                    <img src="/static/assets/images/small/small-2.jpg" alt="post-img" class="rounded me-1"
+                                                        height="60" />
+                                                    <img src="/static/assets/images/small/small-3.jpg" alt="post-img" class="rounded"
+                                                        height="60" />
+    
+                                                    <div class="mt-2">
+                                                        <a href="javascript: void(0);" class="btn btn-sm btn-link text-muted"><i
+                                                                class="ri-reply-line"></i> Reply</a>
+                                                        <a href="javascript: void(0);" class="btn btn-sm btn-link text-muted"><i
+                                                                class="ri-heart-line"></i> Like</a>
+                                                        <a href="javascript: void(0);" class="btn btn-sm btn-link text-muted"><i
+                                                                class="ri-share-line"></i> Share</a>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Story Box-->
+                                                <div class="border border-light p-2 mb-3">
+                                                    <div class="d-flex">
+                                                        <img class="me-2 rounded-circle" src="/static/assets/images/users/avatar-6.jpg"
+                                                            alt="Generic placeholder image" height="32">
+                                                        <div>
+                                                            <h5 class="m-0">Martin Williamson</h5>
+                                                            <p class="text-muted"><small>15 hours ago</small></p>
+                                                        </div>
+                                                    </div>
+                                                    <p>The parallax is a little odd but O.o that house build is awesome!!</p>
+    
+                                                    <iframe src='https://player.vimeo.com/video/87993762' height='300' class="img-fluid border-0"></iframe>
+                                                </div>
+    
+                                                <div class="text-center">
+                                                    <a href="javascript:void(0);" class="text-danger"><i class="ri-loader-fill me-1"></i> Load more </a>
+                                                </div>
+    
+                                            </div>
+                                            <!-- end timeline content-->
+    
+                                            <div class="tab-pane" id="settings">
+                                                <form>
+                                                    <h5 class="mb-4 text-uppercase"><i class="ri-contacts-book-2-line me-1"></i> Personal Info</h5>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="firstname" class="form-label">First Name</label>
+                                                                <input type="text" class="form-control" id="firstname" placeholder="Enter first name">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="lastname" class="form-label">Last Name</label>
+                                                                <input type="text" class="form-control" id="lastname" placeholder="Enter last name">
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+    
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="mb-3">
+                                                                <label for="userbio" class="form-label">Bio</label>
+                                                                <textarea class="form-control" id="userbio" rows="4" placeholder="Write something..."></textarea>
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+    
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="useremail" class="form-label">Email Address</label>
+                                                                <input type="email" class="form-control" id="useremail" placeholder="Enter email">
+                                                                <span class="form-text text-muted"><small>If you want to change email please <a href="javascript: void(0);">click</a> here.</small></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="userpassword" class="form-label">Password</label>
+                                                                <input type="password" class="form-control" id="userpassword" placeholder="Enter password">
+                                                                <span class="form-text text-muted"><small>If you want to change password please <a href="javascript: void(0);">click</a> here.</small></span>
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+    
+                                                    <h5 class="mb-3 text-uppercase bg-light p-2"><i class="ri-building-line me-1"></i> Company Info</h5>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="companyname" class="form-label">Company Name</label>
+                                                                <input type="text" class="form-control" id="companyname" placeholder="Enter company name">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="cwebsite" class="form-label">Website</label>
+                                                                <input type="text" class="form-control" id="cwebsite" placeholder="Enter website url">
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+    
+                                                    <h5 class="mb-3 text-uppercase bg-light p-2"><i class="ri-global-line me-1"></i> Social</h5>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="social-fb" class="form-label">Facebook</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="ri-facebook-fill"></i></span>
+                                                                    <input type="text" class="form-control" id="social-fb" placeholder="Url">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="social-tw" class="form-label">Twitter</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="ri-twitter-line"></i></span>
+                                                                    <input type="text" class="form-control" id="social-tw" placeholder="Username">
+                                                                </div>
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+    
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="social-insta" class="form-label">Instagram</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="ri-instagram-line"></i></span>
+                                                                    <input type="text" class="form-control" id="social-insta" placeholder="Url">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="social-lin" class="form-label">Linkedin</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="ri-linkedin-fill"></i></span>
+                                                                    <input type="text" class="form-control" id="social-lin" placeholder="Url">
+                                                                </div>
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+    
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="social-sky" class="form-label">Skype</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="ri-skype-line"></i></span>
+                                                                    <input type="text" class="form-control" id="social-sky" placeholder="@username">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="mb-3">
+                                                                <label for="social-gh" class="form-label">Github</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="ri-github-line"></i></span>
+                                                                    <input type="text" class="form-control" id="social-gh" placeholder="Username">
+                                                                </div>
+                                                            </div>
+                                                        </div> <!-- end col -->
+                                                    </div> <!-- end row -->
+                                                    
+                                                    <div class="text-end">
+                                                        <button type="submit" class="btn btn-success mt-2"><i class="ri-save-line"></i> Save</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <!-- end settings content-->
+    
+                                        </div> <!-- end tab-content -->
+                                    </div> <!-- end card body -->
+                                </div> <!-- end card -->
+                            </div> <!-- end col -->
+                        </div>
+                        <!-- end row-->
+
+                    </div>
+                    <!-- container -->
+
+                </div>
+                <!-- content -->
+
+                <!-- Footer Start -->
+                {% include 'utils/footer.html' %}
+                <!-- end Footer -->
+
+            </div>
+
+            <!-- ============================================================== -->
+            <!-- End Page content -->
+            <!-- ============================================================== -->
+
+        </div>
+        <!-- END wrapper -->
+    <!-- Theme Settings -->
+          <!-- ========== Theme Settings Start ========== -->
+          {% include 'utils/theme-settings.html' %}
+          <!-- ========== Theme SettingsEnd ========== -->
+        <!-- Vendor js -->
+        <script src="/static/assets/js/vendor.min.js"></script>
+
+        <!-- App js -->
+        <script src="/static/assets/js/app.min.js"></script>
+
+    </body>
+</html>
+{%endblock%}
